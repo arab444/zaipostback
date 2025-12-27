@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPA ClickDealer Tracker - Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.95);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+    <!-- Header -->
+    <header class="border-b bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">
+                        CPA ClickDealer Tracker
+                    </h1>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                        Demo Version - Full version memerlukan Next.js deployment
+                    </p>
+                </div>
+                <div class="flex gap-2">
+                    <a href="https://vercel.com" target="_blank" class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-lg hover:opacity-90 transition-opacity">
+                        <i data-lucide="rocket" class="w-4 h-4 mr-2"></i>
+                        Deploy ke Vercel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 pb-20">
+        <!-- Warning Banner -->
+        <div class="bg-amber-50 dark:bg-amber-950 border-l-4 border-amber-500 p-4 mb-6 rounded-r-lg">
+            <div class="flex items-start">
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 mr-3 mt-0.5"></i>
+                <div>
+                    <h3 class="font-semibold text-amber-800 dark:text-amber-200">Catatan Penting</h3>
+                    <p class="text-sm text-amber-700 dark:text-amber-300 mt-1">
+                        Ini adalah versi demo. Untuk fitur lengkap dengan database dan API, Anda perlu mendeploy aplikasi Next.js. Versi ini hanya menampilkan UI dan documentation.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards Demo -->
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-6">
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border-2 hover:border-violet-500 transition-colors p-6">
+                <div class="flex items-center justify-between pb-2">
+                    <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Total Clicks</span>
+                    <i data-lucide="users" class="h-5 w-5 text-violet-600"></i>
+                </div>
+                <div class="text-3xl font-bold">0</div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Klik akan tampil setelah deploy</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border-2 hover:border-emerald-500 transition-colors p-6">
+                <div class="flex items-center justify-between pb-2">
+                    <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Total Leads</span>
+                    <i data-lucide="trending-up" class="h-5 w-5 text-emerald-600"></i>
+                </div>
+                <div class="text-3xl font-bold">0</div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Leads akan tampil setelah deploy</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border-2 hover:border-amber-500 transition-colors p-6">
+                <div class="flex items-center justify-between pb-2">
+                    <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Total Revenue</span>
+                    <i data-lucide="dollar-sign" class="h-5 w-5 text-amber-600"></i>
+                </div>
+                <div class="text-3xl font-bold">$0.00</div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Revenue akan tampil setelah deploy</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border-2 hover:border-rose-500 transition-colors p-6">
+                <div class="flex items-center justify-between pb-2">
+                    <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Conversion Rate</span>
+                    <i data-lucide="activity" class="h-5 w-5 text-rose-600"></i>
+                </div>
+                <div class="text-3xl font-bold">0.00%</div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">CR akan tampil setelah deploy</p>
+            </div>
+        </div>
+
+        <!-- Postback URL Section -->
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border-2 border-violet-200 dark:border-violet-900 mb-6">
+            <div class="p-6">
+                <h2 class="text-xl font-bold flex items-center gap-2 text-violet-600 mb-2">
+                    <i data-lucide="copy" class="w-5 h-5"></i>
+                    URL Postback ClickDealer
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-4">
+                    Gunakan URL ini di panel ClickDealer untuk mengirim postback ke sistem Anda
+                </p>
+                <div class="bg-slate-100 dark:bg-slate-700 p-4 rounded-lg">
+                    <code class="text-sm font-mono break-all block">
+                        https://yourdomain.com/api/cpa/postback?lead_id={lead_id}&click_id={click_id}&sub_id={sub_id}&offer_id={offer_id}&payout={payout}&status={status}&country={country}&ip={ip}&event_name={event_name}
+                    </code>
+                </div>
+                <div class="mt-4">
+                    <h3 class="font-semibold mb-2 text-sm">Parameter yang didukung:</h3>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-slate-600 dark:text-slate-400">
+                        <li><code class="bg-slate-100 dark:bg-slate-700 px-1 rounded">{'{lead_id}'}</code> - ID unik lead dari ClickDealer (Required)</li>
+                        <li><code class="bg-slate-100 dark:bg-slate-700 px-1 rounded">{'{click_id}'}</code> - ID klik yang menghasilkan lead</li>
+                        <li><code class="bg-slate-100 dark:bg-slate-700 px-1 rounded">{'{sub_id}'}</code> - Sub ID Anda untuk tracking</li>
+                        <li><code class="bg-slate-100 dark:bg-slate-700 px-1 rounded">{'{offer_id}'}</code> - ID offer</li>
+                        <li><code class="bg-slate-100 dark:bg-slate-700 px-1 rounded">{'{payout}'}</code> - Nilai payout</li>
+                        <li><code class="bg-slate-100 dark:bg-slate-700 px-1 rounded">{'{status}'}</code> - Status lead (approved/pending/rejected)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-6">
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border-2 p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2 bg-violet-100 dark:bg-violet-900 rounded-lg">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5 text-violet-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Dashboard Statistik</h3>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Total clicks, leads, revenue, dan conversion rate real-time dengan tampilan yang mudah dipahami.
+                </p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border-2 p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2 bg-emerald-100 dark:bg-emerald-900 rounded-lg">
+                        <i data-lucide="mouse-pointer" class="w-5 h-5 text-emerald-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Click Tracking</h3>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Pantau semua klik yang tercatat dengan detail Sub ID, Offer ID, Country, dan IP Address.
+                </p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border-2 p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2 bg-amber-100 dark:bg-amber-900 rounded-lg">
+                        <i data-lucide="dollar-sign" class="w-5 h-5 text-amber-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Lead Tracking</h3>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Monitor leads dari ClickDealer dengan status (approved/pending/rejected) dan payout details.
+                </p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border-2 p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2 bg-rose-100 dark:bg-rose-900 rounded-lg">
+                        <i data-lucide="pie-chart" class="w-5 h-5 text-rose-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Sub ID Report</h3>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Laporan performa per Sub ID dengan conversion rate dan revenue tracking.
+                </p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border-2 p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                        <i data-lucide="calendar" class="w-5 h-5 text-blue-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Filter Tanggal</h3>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Filter berdasarkan rentang tanggal untuk melihat laporan spesifik periode tertentu.
+                </p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border-2 p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2 bg-purple-100 dark:bg-purple-900 rounded-lg">
+                        <i data-lucide="download" class="w-5 h-5 text-purple-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Export CSV</h3>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Export data clicks, leads, dan reports ke format CSV untuk analisis lebih lanjut.
+                </p>
+            </div>
+        </div>
+
+        <!-- Deployment Guide -->
+        <div class="bg-gradient-to-r from-violet-600 to-purple-600 rounded-xl shadow-lg p-6 text-white mb-6">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                <i data-lucide="rocket" class="w-6 h-6"></i>
+                Cara Deploy Aplikasi Lengkap
+            </h2>
+            <div class="space-y-4">
+                <div class="bg-white/20 backdrop-blur rounded-lg p-4">
+                    <h3 class="font-semibold mb-2 flex items-center gap-2">
+                        <span class="flex items-center justify-center w-6 h-6 bg-white text-violet-600 rounded-full text-sm font-bold">1</span>
+                        Vercel (Recommended - Gratis)
+                    </h3>
+                    <p class="text-sm text-white/90 mb-2">Platform terbaik untuk Next.js dengan free tier yang generous.</p>
+                    <ol class="text-sm text-white/80 space-y-1 ml-8">
+                        <li>• Push code ke GitHub repository</li>
+                        <li>• Buka <a href="https://vercel.com" target="_blank" class="underline">vercel.com</a> dan sign in dengan GitHub</li>
+                        <li>• Klik "New Project" → Import repository Anda</li>
+                        <li>• Set environment variable: DATABASE_URL (gunakan Vercel Postgres gratis)</li>
+                        <li>• Klik "Deploy"</li>
+                    </ol>
+                </div>
+
+                <div class="bg-white/20 backdrop-blur rounded-lg p-4">
+                    <h3 class="font-semibold mb-2 flex items-center gap-2">
+                        <span class="flex items-center justify-center w-6 h-6 bg-white text-violet-600 rounded-full text-sm font-bold">2</span>
+                        Railway (Mulai Gratis)
+                    </h3>
+                    <p class="text-sm text-white/90 mb-2">Dukungan baik untuk Next.js dengan database.</p>
+                    <ol class="text-sm text-white/80 space-y-1 ml-8">
+                        <li>• Buka <a href="https://railway.app" target="_blank" class="underline">railway.app</a></li>
+                        <li>• Create new project → Deploy from GitHub</li>
+                        <li>• Set environment variables</li>
+                        <li>• Deploy!</li>
+                    </ol>
+                </div>
+
+                <div class="bg-white/20 backdrop-blur rounded-lg p-4">
+                    <h3 class="font-semibold mb-2 flex items-center gap-2">
+                        <span class="flex items-center justify-center w-6 h-6 bg-white text-violet-600 rounded-full text-sm font-bold">3</span>
+                        Render (Gratis Tersedia)
+                    </h3>
+                    <p class="text-sm text-white/90 mb-2">Opsi bagus untuk deployment dengan database eksternal.</p>
+                    <ol class="text-sm text-white/80 space-y-1 ml-8">
+                        <li>• Buka <a href="https://render.com" target="_blank" class="underline">render.com</a></li>
+                        <li>• Create new Web Service</li>
+                        <li>• Connect GitHub repository</li>
+                        <li>• Set build dan start commands</li>
+                        <li>• Deploy!</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border-2 p-6">
+            <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+                Tech Stack
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="text-center p-4 bg-slate-100 dark:bg-slate-700 rounded-lg">
+                    <div class="text-2xl mb-2">⚛️</div>
+                    <div class="font-semibold">Next.js 15</div>
+                    <div class="text-xs text-slate-600 dark:text-slate-400">App Router</div>
+                </div>
+                <div class="text-center p-4 bg-slate-100 dark:bg-slate-700 rounded-lg">
+                    <div class="text-2xl mb-2">🎨</div>
+                    <div class="font-semibold">Tailwind CSS</div>
+                    <div class="text-xs text-slate-600 dark:text-slate-400">Styling</div>
+                </div>
+                <div class="text-center p-4 bg-slate-100 dark:bg-slate-700 rounded-lg">
+                    <div class="text-2xl mb-2">🧩</div>
+                    <div class="font-semibold">shadcn/ui</div>
+                    <div class="text-xs text-slate-600 dark:text-slate-400">Components</div>
+                </div>
+                <div class="text-center p-4 bg-slate-100 dark:bg-slate-700 rounded-lg">
+                    <div class="text-2xl mb-2">🗄️</div>
+                    <div class="font-semibold">Prisma</div>
+                    <div class="text-xs text-slate-600 dark:text-slate-400">ORM + SQLite</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl mt-auto">
+        <div class="container mx-auto px-4 py-6">
+            <div class="text-center text-sm text-slate-600 dark:text-slate-400">
+                <p class="mb-2">© 2024 CPA ClickDealer Tracker. Semua hak dilindungi.</p>
+                <p class="text-xs">Dibuat dengan Next.js 15 + Tailwind CSS + shadcn/ui</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Copy postback URL
+        function copyPostbackUrl() {
+            const url = 'https://yourdomain.com/api/cpa/postback?lead_id={lead_id}&click_id={click_id}&sub_id={sub_id}&offer_id={offer_id}&payout={payout}&status={status}&country={country}&ip={ip}&event_name={event_name}';
+            navigator.clipboard.writeText(url).then(() => {
+                alert('Postback URL berhasil disalin!');
+            });
+        }
+    </script>
+</body>
+</html>
